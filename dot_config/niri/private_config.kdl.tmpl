@@ -312,6 +312,8 @@ binds {
     Mod+F9 { spawn-sh "niri msg action toggle-touchpad && notify-send 'Touchpad toggled' -e -t 1000 -u LOW"; }
     {{- end }}
 
+    Mod+Ctrl+Alt+Shift+L { spawn-sh "hass-cli service call homeassistant.toggle --arguments entity_id=light.desk_lamp"; }
+
     XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.005+"; }
     XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.005-"; }
     XF86AudioMute        allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
